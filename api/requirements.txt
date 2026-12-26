@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+psycopg[binary]
+pgvector
+httpx
+google-genai
+tree-sitter
+tree-sitter-language-pack

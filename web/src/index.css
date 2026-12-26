@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0E1116;
+  --color-slate-panel: #151A22;
+  --color-slate-elevated: #1B212C;
+  --color-slate-border: #252C38;
+  --color-paper: #F2EBDD;
+  --color-paper-edge: #D8CEB8;
+  --color-paper-ink: #16181D;
+  --color-paper-muted: #5C574D;
+  --color-amber: #FFB000;
+  --color-amber-soft: #FFC94D;
+  --color-amber-ink: #1A1200;
+  --color-stamp-red: #E5484D;
+  --color-stamp-amber: #C97A00;
+  --color-stamp-green: #3DBE7A;
+  --color-muted: #8B94A3;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--color-ink);
+    color: #EAE6DE;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Very faint dot texture reserved for the Proof board inside Explain Code */
+.evidence-dot-grid {
+  background-color: #131820;
+  background-image: radial-gradient(rgba(242, 235, 221, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Clean warm paper card with soft, understated elevation */
+.paper-card {
+  background-color: var(--color-paper);
+  color: var(--color-paper-ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Quiet scrollbars */
+.code-scroll::-webkit-scrollbar,
+.board-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.code-scroll::-webkit-scrollbar-track,
+.board-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-scroll::-webkit-scrollbar-thumb,
+.board-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 148, 163, 0.2);
+  border-radius: 999px;
+}
+
+.code-scroll::-webkit-scrollbar-thumb:hover,
+.board-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 148, 163, 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* cmdk styling */
+[cmdk-group-heading] {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 10px 14px 4px;
+}
+
+[cmdk-item][data-selected="true"] {
+  background-color: rgba(255, 176, 0, 0.12);
+  color: var(--color-paper);
+}
